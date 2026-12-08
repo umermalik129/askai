@@ -39,6 +39,14 @@ country code. Android can't show a selection entry only for phone numbers,
 so it appears for every selection; turn it off in settings if you don't
 want it.
 
+### Save to Lead Tracker (1.1)
+When Technatix's Lead Tracker app is installed, the prompt list has one more
+choice at the end: **Save to Lead Tracker**. It hands the selected text, or the
+cropped part of the screen, to Lead Tracker, which reads the name, job,
+company and place on the phone and opens its Add lead form, filled in.
+Nothing goes to an AI or anywhere else. The choice is left out for text that
+Lead Tracker itself sent to AskAI (its Ask Claude button).
+
 ### Text you can't select
 Some apps (LinkedIn, images, PDFs) don't let you select text. For those:
 
@@ -119,6 +127,7 @@ new, point `JAVA_HOME` at a JDK 17 or 21.
 | `CropView` / `CropActivity` | The movable, resizable box over the screenshot. |
 | `Caption` | Draws the message under the cropped image. |
 | `AiApp` | The supported AI apps; sends text or an image to the chosen one, or opens the Play Store if it is missing. |
+| `LeadTracker` | "Save to Lead Tracker": sends the text or the cropped image to `com.technatix.leadtracker` with `ACTION_SEND`. |
 | `Settings` | Send mode, chosen AI app, API provider and keys, prompts, burn-in toggle. Encrypted. |
 
 Android asks for screen-capture consent on every capture. That is a platform

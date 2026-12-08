@@ -20,12 +20,21 @@ class ProcessTextActivity : AppCompatActivity() {
             return
         }
         val settings = Settings(this)
+        // "Save to Lead Tracker" needs no AI app or API key: it only hands the text to Lead Tracker.
+        val save = if (LeadTracker.canSave(this)) ({ LeadTracker.sendText(this, text); finish() }) else null
+        if (save == null && !apiReady(settings)) return
+        pickPrompt(settings.prompts, onCancel = { finish() }, onSave = save) { prompt ->
+            if (apiReady(settings)) send(settings, text, prompt)
+        }
+    }
+
+    private fun apiReady(settings: Settings): Boolean {
         if (settings.mode == SendMode.API && !settings.apiConfigured()) {
             Toast.makeText(this, "Add an API key in AskAI settings first", Toast.LENGTH_LONG).show()
             finish()
-            return
+            return false
         }
-        pickPrompt(settings.prompts, onCancel = { finish() }) { prompt -> send(settings, text, prompt) }
+        return true
     }
 
     private fun send(settings: Settings, text: String, prompt: Prompt?) {

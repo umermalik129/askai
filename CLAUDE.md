@@ -85,6 +85,13 @@ showing labels. In open-app mode AI apps ignore `EXTRA_TEXT` when an image is at
 why `Settings.burnIn` (default on) draws the prompt into the screenshot via `Caption`; when off,
 the prompt is copied to the clipboard instead. API mode needs neither.
 
+**Save to Lead Tracker** (1.1, Dec 2026): `LeadTracker.kt`. When `com.technatix.leadtracker` is installed (it is in the
+manifest `<queries>`), `pickPrompt` gets `onSave` and adds "Save to Lead Tracker" as the last choice (so the picker shows
+even with one prompt; with none it offers "Ask without a prompt"). Text goes as `ACTION_SEND` text/plain; the capture path
+sends the cropped bitmap without the caption, as image/png through the FileProvider. It needs no API key. It is left out
+when `Activity.referrer` is Lead Tracker (Lead Tracker's Ask Claude sends `EXTRA_REFERRER`). Lead Tracker reads the text or
+image on the phone (ML Kit) and opens its form. Tested on the emulator with both paths.
+
 **Adding an AI app**: one entry in the `AiApp` enum and a matching `<package>` in the manifest
 `<queries>` block, or `isInstalled` will always report false on Android 11+.
 

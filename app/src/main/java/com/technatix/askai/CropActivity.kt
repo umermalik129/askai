@@ -42,11 +42,25 @@ class CropActivity : AppCompatActivity() {
     }
 
     private fun onSend() {
+        // "Save to Lead Tracker" needs no AI app or API key: it hands the cropped area to Lead Tracker, which reads it.
+        val save = if (LeadTracker.isInstalled(this)) ({ saveToLeadTracker() }) else null
+        if (save == null && !apiReady()) return
+        pickPrompt(settings.prompts, onCancel = {}, onSave = save) { prompt -> if (apiReady()) send(prompt) }
+    }
+
+    private fun apiReady(): Boolean {
         if (settings.mode == SendMode.API && !settings.apiConfigured()) {
             Toast.makeText(this, "Add an API key in AskAI settings first", Toast.LENGTH_LONG).show()
-            return
+            return false
         }
-        pickPrompt(settings.prompts, onCancel = {}) { prompt -> send(prompt) }
+        return true
+    }
+
+    /** The cropped area, without the prompt drawn in, goes to Lead Tracker, which reads the profile from it. */
+    private fun saveToLeadTracker() {
+        val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", save(crop.selectedBitmap()))
+        LeadTracker.sendImage(this, uri)
+        finish()
     }
 
     private fun send(prompt: Prompt?) {
